@@ -1,0 +1,335 @@
+# MASTER PROMPT: AI-Enabled Production Disruption Early Warning System
+## Module: Machine Failure Prediction (ML Model 1)
+
+Act as a Senior Machine Learning Engineer and MLOps Developer. I am building an AI-Enabled Production Disruption Early Warning System as part of a hackathon project.
+
+My responsibility is to develop the **Machine Failure Prediction module**.
+
+I am a beginner, so build the complete module in a clean, professional, well-structured way. Do not just explain what to do. Create the actual project files, write the complete code, run the code, test it, and fix errors.
+
+## 1. Dataset
+
+Use this dataset:
+
+`data/ai4i2020_augmented_synthetic_timeline.csv`
+
+It contains 10,000 rows and 26 columns.
+
+It includes the original AI4I 2020 dataset columns and additional simulated fields:
+
+- machine_id
+- timestamp
+- vibration
+- pressure
+- machine_load
+- operating_hours
+- days_since_maintenance
+- failure_event_timestamp
+- failure_timestamp
+- failure_next_4h
+- synthetic_data_flag
+- dataset_note
+
+The dataset includes original machine failure information and synthetically generated time-series and sensor fields.
+
+IMPORTANT DATASET RULES:
+
+1. Inspect the dataset before training.
+2. Print shape, column names, data types, missing values, duplicates, target distribution and basic statistics.
+3. Do not assume that synthetic sensor values are real factory measurements.
+4. Clearly document that the added sensor and time-related columns are synthetic.
+5. Do not mix the original `Machine failure` target with `failure_next_4h`.
+6. The main prediction target for this module is `failure_next_4h`.
+7. Exclude `Machine failure`, `TWF`, `HDF`, `PWF`, `OSF`, `RNF`, `UDI`, `Product ID`, `failure_timestamp`, `failure_event_timestamp`, `dataset_note`, and other future-information or identifier columns from model inputs.
+8. Do not use any information that would only be available after the prediction timestamp.
+9. Investigate how `failure_next_4h` was generated. Do not silently claim that it represents independently observed future failures.
+10. If the target construction or time ordering creates leakage or makes a valid evaluation impossible, clearly report the limitation and recommend a corrected synthetic data generation process instead of reporting misleading model performance.
+
+## 2. Project Structure
+
+Create a clean project structure:
+
+machine_failure_prediction/
+│
+├── data/
+│   └── ai4i2020_augmented_synthetic_timeline.csv
+│
+├── notebooks/
+│   └── eda.ipynb
+│
+├── models/
+│
+├── reports/
+│   ├── evaluation_report.txt
+│   └── feature_importance.png
+│
+├── src/
+│   ├── __init__.py
+│   ├── data_loader.py
+│   ├── preprocessing.py
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── predict.py
+│   └── risk.py
+│
+├── api/
+│   └── main.py
+│
+├── tests/
+│   └── test_prediction.py
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+
+You may add files if necessary, but keep the project organized.
+
+## 3. Exploratory Data Analysis
+
+Perform EDA and save the results.
+
+Include:
+
+- Dataset dimensions.
+- Missing value analysis.
+- Duplicate analysis.
+- Target class distribution.
+- Numerical feature distributions.
+- Correlation heatmap.
+- Failure versus non-failure comparison.
+- Feature relationships with failure.
+- Class imbalance analysis.
+
+Save visualizations in the reports folder.
+
+Use clear titles, axis labels and readable plots.
+
+## 4. Data Preprocessing
+
+Build a reusable preprocessing pipeline.
+
+Requirements:
+
+- Handle missing values appropriately.
+- Encode categorical variables.
+- Scale numerical variables when required.
+- Prevent data leakage.
+- Handle class imbalance using suitable techniques or class weights.
+- Separate features and target correctly.
+- Keep preprocessing inside the training pipeline so that validation and test data do not influence fitted transformations.
+
+Use only features available at prediction time.
+
+## 5. Model Training
+
+Train and compare at least these models:
+
+1. Logistic Regression
+2. Random Forest Classifier
+3. XGBoost Classifier, if compatible with the environment
+
+If XGBoost is unavailable, continue with the other models and document this.
+
+Use a suitable validation strategy. Because the target is time-based, prefer chronological and machine-aware splitting. Do not randomly split time-series rows in a way that leaks future information.
+
+Compare models using:
+
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
+- ROC-AUC, when valid
+- PR-AUC / Average Precision
+
+Do not select a model based only on accuracy.
+
+Pay particular attention to recall and precision for the failure class.
+
+Do not fabricate scores. Run the actual experiments and report the measured results.
+
+## 6. Model Selection and Saving
+
+Select the best model based on validation performance and practical failure-detection trade-offs.
+
+Save:
+
+- Trained model.
+- Preprocessing pipeline.
+- Selected feature list.
+- Model metadata.
+- Training and evaluation metrics.
+
+Use Joblib for model persistence.
+
+Save the artifacts in the models folder.
+
+Make the training reproducible with fixed random seeds.
+
+## 7. Failure Risk Prediction
+
+The model should return:
+
+- Probability of failure within the next four hours.
+- Risk category.
+- Recommended action.
+
+Create a risk classification module.
+
+Use validation data and explain the method used to choose risk thresholds. Do not select arbitrary thresholds and present them as scientifically established.
+
+Example output format:
+
+{
+  "machine_id": "MCH-001",
+  "failure_probability_next_4h": 0.82,
+  "risk_level": "HIGH",
+  "recommended_action": "Inspect the machine and schedule preventive maintenance."
+}
+
+The probability must come from the trained model, not a hardcoded value.
+
+If the model has not been trained successfully, return a clear error rather than fake predictions.
+
+## 8. Prediction Module
+
+Create a reusable prediction function.
+
+It must:
+
+- Load the saved model.
+- Load the preprocessing pipeline.
+- Accept machine sensor readings.
+- Validate input fields.
+- Return failure probability.
+- Return risk level.
+- Return recommended action.
+
+Support both a single machine prediction and batch predictions.
+
+## 9. FastAPI Backend Integration
+
+Create a FastAPI application.
+
+Provide these endpoints:
+
+### GET /health
+
+Return API health and model availability.
+
+### GET /model-info
+
+Return model name, training date, selected features and evaluation metrics.
+
+### POST /predict
+
+Accept sensor readings for one machine and return:
+
+- Machine ID.
+- Failure probability within four hours.
+- Risk category.
+- Recommended action.
+
+### POST /predict/batch
+
+Accept multiple machine readings and return predictions for all machines.
+
+Add:
+
+- Pydantic request and response schemas.
+- Input validation.
+- Proper error handling.
+- CORS configuration.
+- Swagger documentation.
+
+Run the API locally and test all endpoints.
+
+## 10. Testing
+
+Write tests for:
+
+- Dataset loading.
+- Preprocessing.
+- Model loading.
+- Single prediction.
+- Batch prediction.
+- Invalid input.
+- API health endpoint.
+
+Run the tests and fix errors.
+
+## 11. Documentation
+
+Create a professional README.md containing:
+
+1. Project overview.
+2. Problem statement.
+3. Dataset description.
+4. Original versus synthetic data explanation.
+5. Features used.
+6. ML workflow.
+7. Models compared.
+8. Actual evaluation results.
+9. How to install dependencies.
+10. How to train the model.
+11. How to start the API.
+12. Example API request and response.
+13. Limitations and future improvements.
+
+Clearly state that results based on this synthetic timeline are experimental and are not proof of real-world factory prediction accuracy.
+
+## 12. Technical Requirements
+
+- Python 3.11 or 3.12 compatibility.
+- Use pandas, NumPy, scikit-learn, matplotlib, seaborn, joblib and FastAPI.
+- Use XGBoost only if compatible.
+- Use clean, modular Python code.
+- Add comments where necessary.
+- Avoid unnecessary complexity.
+- Do not use hardcoded prediction probabilities.
+- Do not fabricate model metrics.
+- Do not silently ignore errors.
+- Do not overwrite the original dataset.
+- Keep the project suitable for integration with a separate frontend and backend team.
+
+## 13. Execution Instructions
+
+Work in this order:
+
+PHASE 1: Inspect dataset and verify target construction.
+
+PHASE 2: Perform EDA and save visualizations.
+
+PHASE 3: Check for leakage and implement valid splitting.
+
+PHASE 4: Build preprocessing pipeline.
+
+PHASE 5: Train and compare models.
+
+PHASE 6: Evaluate and select the best model.
+
+PHASE 7: Save model artifacts.
+
+PHASE 8: Build prediction functions and risk classification.
+
+PHASE 9: Build FastAPI endpoints.
+
+PHASE 10: Test the complete module.
+
+PHASE 11: Write README and final report.
+
+After each phase, verify that the generated files work before proceeding.
+
+If a critical data-quality or target-construction issue is discovered, stop and explain it before training. Do not hide the problem just to complete the project.
+
+At the end, provide:
+
+1. Complete project folder structure.
+2. List of files created.
+3. Best model selected and why.
+4. Actual evaluation metrics.
+5. Model artifact locations.
+6. API endpoint details.
+7. Exact commands to run the project on Windows.
+8. Any remaining limitations or errors.
+
+Start by inspecting the existing project folder and dataset. Do not delete or overwrite existing files. Build the complete Machine Failure Prediction module in the current project workspace.

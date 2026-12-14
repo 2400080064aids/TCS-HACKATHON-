@@ -1,0 +1,64 @@
+{
+  "target_column": "failure_next_4h",
+  "selected_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "vibration",
+    "pressure",
+    "machine_load",
+    "operating_hours",
+    "days_since_maintenance",
+    "Type"
+  ],
+  "numeric_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "vibration",
+    "pressure",
+    "machine_load",
+    "operating_hours",
+    "days_since_maintenance"
+  ],
+  "categorical_features": [
+    "Type"
+  ],
+  "transformed_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "vibration",
+    "pressure",
+    "machine_load",
+    "operating_hours",
+    "days_since_maintenance",
+    "Type_L",
+    "Type_M",
+    "Type_H"
+  ],
+  "excluded_identifier_and_time_columns": [
+    "UDI",
+    "Product ID",
+    "machine_id",
+    "timestamp"
+  ],
+  "excluded_leakage_and_metadata_columns": [
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF",
+    "failure_event_timestamp",
+    "failure_timestamp",
+    "synthetic_data_flag",
+    "dataset_note"
+  ]
+}

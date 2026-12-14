@@ -1,0 +1,345 @@
+{
+  "best_model": "RandomForestClassifier",
+  "selection_reason": "RandomForestClassifier achieved the highest chronological validation PR-AUC (0.2847) and ROC-AUC (0.7387) across imbalanced failure-next-4h evaluation, offering the strongest precision-recall trade-off.",
+  "xgboost_note": "XGBoost available and included in comparison.",
+  "split_summary": {
+    "train": {
+      "n_rows": 7000,
+      "n_machines": 70,
+      "positive_count": 949,
+      "positive_rate": 0.1356,
+      "start_timestamp": "2025-01-01 00:00:00",
+      "end_timestamp": "2026-05-03 03:00:00"
+    },
+    "validation": {
+      "n_rows": 1500,
+      "n_machines": 15,
+      "positive_count": 121,
+      "positive_rate": 0.0807,
+      "start_timestamp": "2026-05-06 00:00:00",
+      "end_timestamp": "2026-08-16 03:00:00"
+    },
+    "test": {
+      "n_rows": 1500,
+      "n_machines": 15,
+      "positive_count": 95,
+      "positive_rate": 0.0633,
+      "start_timestamp": "2026-08-19 00:00:00",
+      "end_timestamp": "2026-11-29 03:00:00"
+    }
+  },
+  "models": {
+    "LogisticRegression": {
+      "validation_default_threshold": {
+        "threshold": 0.5,
+        "precision": 0.1746,
+        "recall": 0.0909,
+        "f1_score": 0.1196,
+        "roc_auc": 0.6591,
+        "pr_auc": 0.1581,
+        "positive_rate": 0.0807,
+        "confusion_matrix": [
+          [
+            1327,
+            52
+          ],
+          [
+            110,
+            11
+          ]
+        ]
+      },
+      "test_default_threshold": {
+        "threshold": 0.5,
+        "precision": 0.1481,
+        "recall": 0.0842,
+        "f1_score": 0.1074,
+        "roc_auc": 0.7525,
+        "pr_auc": 0.1432,
+        "positive_rate": 0.0633,
+        "confusion_matrix": [
+          [
+            1359,
+            46
+          ],
+          [
+            87,
+            8
+          ]
+        ]
+      },
+      "validation_calibrated_high": {
+        "threshold": 0.5248,
+        "precision": 0.2083,
+        "recall": 0.0826,
+        "f1_score": 0.1183,
+        "roc_auc": 0.6591,
+        "pr_auc": 0.1581,
+        "positive_rate": 0.0807,
+        "confusion_matrix": [
+          [
+            1341,
+            38
+          ],
+          [
+            111,
+            10
+          ]
+        ]
+      },
+      "test_calibrated_high": {
+        "threshold": 0.5248,
+        "precision": 0.1395,
+        "recall": 0.0632,
+        "f1_score": 0.087,
+        "roc_auc": 0.7525,
+        "pr_auc": 0.1432,
+        "positive_rate": 0.0633,
+        "confusion_matrix": [
+          [
+            1368,
+            37
+          ],
+          [
+            89,
+            6
+          ]
+        ]
+      }
+    },
+    "RandomForestClassifier": {
+      "validation_default_threshold": {
+        "threshold": 0.5,
+        "precision": 0.3377,
+        "recall": 0.6364,
+        "f1_score": 0.4413,
+        "roc_auc": 0.7387,
+        "pr_auc": 0.2847,
+        "positive_rate": 0.0807,
+        "confusion_matrix": [
+          [
+            1228,
+            151
+          ],
+          [
+            44,
+            77
+          ]
+        ]
+      },
+      "test_default_threshold": {
+        "threshold": 0.5,
+        "precision": 0.3448,
+        "recall": 0.6316,
+        "f1_score": 0.4461,
+        "roc_auc": 0.808,
+        "pr_auc": 0.3353,
+        "positive_rate": 0.0633,
+        "confusion_matrix": [
+          [
+            1291,
+            114
+          ],
+          [
+            35,
+            60
+          ]
+        ]
+      },
+      "validation_calibrated_high": {
+        "threshold": 0.5248,
+        "precision": 0.3458,
+        "recall": 0.6116,
+        "f1_score": 0.4418,
+        "roc_auc": 0.7387,
+        "pr_auc": 0.2847,
+        "positive_rate": 0.0807,
+        "confusion_matrix": [
+          [
+            1239,
+            140
+          ],
+          [
+            47,
+            74
+          ]
+        ]
+      },
+      "test_calibrated_high": {
+        "threshold": 0.5248,
+        "precision": 0.3439,
+        "recall": 0.5684,
+        "f1_score": 0.4286,
+        "roc_auc": 0.808,
+        "pr_auc": 0.3353,
+        "positive_rate": 0.0633,
+        "confusion_matrix": [
+          [
+            1302,
+            103
+          ],
+          [
+            41,
+            54
+          ]
+        ]
+      }
+    },
+    "HistGradientBoostingClassifier": {
+      "validation_default_threshold": {
+        "threshold": 0.5,
+        "precision": 0.3314,
+        "recall": 0.4793,
+        "f1_score": 0.3919,
+        "roc_auc": 0.7551,
+        "pr_auc": 0.2747,
+        "positive_rate": 0.0807,
+        "confusion_matrix": [
+          [
+            1262,
+            117
+          ],
+          [
+            63,
+            58
+          ]
+        ]
+      },
+      "test_default_threshold": {
+        "threshold": 0.5,
+        "precision": 0.2753,
+        "recall": 0.5158,
+        "f1_score": 0.359,
+        "roc_auc": 0.768,
+        "pr_auc": 0.3102,
+        "positive_rate": 0.0633,
+        "confusion_matrix": [
+          [
+            1276,
+            129
+          ],
+          [
+            46,
+            49
+          ]
+        ]
+      },
+      "validation_calibrated_high": {
+        "threshold": 0.5248,
+        "precision": 0.325,
+        "recall": 0.4298,
+        "f1_score": 0.3701,
+        "roc_auc": 0.7551,
+        "pr_auc": 0.2747,
+        "positive_rate": 0.0807,
+        "confusion_matrix": [
+          [
+            1271,
+            108
+          ],
+          [
+            69,
+            52
+          ]
+        ]
+      },
+      "test_calibrated_high": {
+        "threshold": 0.5248,
+        "precision": 0.2945,
+        "recall": 0.5053,
+        "f1_score": 0.3721,
+        "roc_auc": 0.768,
+        "pr_auc": 0.3102,
+        "positive_rate": 0.0633,
+        "confusion_matrix": [
+          [
+            1290,
+            115
+          ],
+          [
+            47,
+            48
+          ]
+        ]
+      }
+    },
+    "XGBClassifier": {
+      "validation_default_threshold": {
+        "threshold": 0.5,
+        "precision": 0.3333,
+        "recall": 0.4711,
+        "f1_score": 0.3904,
+        "roc_auc": 0.7409,
+        "pr_auc": 0.2756,
+        "positive_rate": 0.0807,
+        "confusion_matrix": [
+          [
+            1265,
+            114
+          ],
+          [
+            64,
+            57
+          ]
+        ]
+      },
+      "test_default_threshold": {
+        "threshold": 0.5,
+        "precision": 0.2908,
+        "recall": 0.4316,
+        "f1_score": 0.3475,
+        "roc_auc": 0.7649,
+        "pr_auc": 0.2572,
+        "positive_rate": 0.0633,
+        "confusion_matrix": [
+          [
+            1305,
+            100
+          ],
+          [
+            54,
+            41
+          ]
+        ]
+      },
+      "validation_calibrated_high": {
+        "threshold": 0.5248,
+        "precision": 0.3581,
+        "recall": 0.438,
+        "f1_score": 0.3941,
+        "roc_auc": 0.7409,
+        "pr_auc": 0.2756,
+        "positive_rate": 0.0807,
+        "confusion_matrix": [
+          [
+            1284,
+            95
+          ],
+          [
+            68,
+            53
+          ]
+        ]
+      },
+      "test_calibrated_high": {
+        "threshold": 0.5248,
+        "precision": 0.2955,
+        "recall": 0.4105,
+        "f1_score": 0.3436,
+        "roc_auc": 0.7649,
+        "pr_auc": 0.2572,
+        "positive_rate": 0.0633,
+        "confusion_matrix": [
+          [
+            1312,
+            93
+          ],
+          [
+            56,
+            39
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "model_name": "RandomForestClassifier",
+  "training_date_utc": "2026-12-14T08:53:35Z",
+  "random_seed": 42,
+  "target_column": "failure_next_4h",
+  "selected_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "vibration",
+    "pressure",
+    "machine_load",
+    "operating_hours",
+    "days_since_maintenance",
+    "Type"
+  ],
+  "split_strategy": "Chronological machine-disjoint split (70% train / 15% val / 15% test)",
+  "risk_thresholds": {
+    "low_threshold": 0.2787,
+    "high_threshold": 0.5248,
+    "method": "Validation PR-curve calibration: high_threshold maximizes F1 (with recall >= 0.15); low_threshold achieves >= 75% validation recall.",
+    "val_high_precision": 0.3488,
+    "val_high_recall": 0.6198,
+    "val_high_f1": 0.4464,
+    "val_medium_recall_target": 0.75
+  },
+  "evaluation_metrics": {
+    "validation": {
+      "threshold": 0.5248,
+      "precision": 0.3458,
+      "recall": 0.6116,
+      "f1_score": 0.4418,
+      "roc_auc": 0.7387,
+      "pr_auc": 0.2847,
+      "positive_rate": 0.0807,
+      "confusion_matrix": [
+        [
+          1239,
+          140
+        ],
+        [
+          47,
+          74
+        ]
+      ]
+    },
+    "test": {
+      "threshold": 0.5248,
+      "precision": 0.3439,
+      "recall": 0.5684,
+      "f1_score": 0.4286,
+      "roc_auc": 0.808,
+      "pr_auc": 0.3353,
+      "positive_rate": 0.0633,
+      "confusion_matrix": [
+        [
+          1302,
+          103
+        ],
+        [
+          41,
+          54
+        ]
+      ]
+    },
+    "validation_default_0_5": {
+      "threshold": 0.5,
+      "precision": 0.3377,
+      "recall": 0.6364,
+      "f1_score": 0.4413,
+      "roc_auc": 0.7387,
+      "pr_auc": 0.2847,
+      "positive_rate": 0.0807,
+      "confusion_matrix": [
+        [
+          1228,
+          151
+        ],
+        [
+          44,
+          77
+        ]
+      ]
+    },
+    "test_default_0_5": {
+      "threshold": 0.5,
+      "precision": 0.3448,
+      "recall": 0.6316,
+      "f1_score": 0.4461,
+      "roc_auc": 0.808,
+      "pr_auc": 0.3353,
+      "positive_rate": 0.0633,
+      "confusion_matrix": [
+        [
+          1291,
+          114
+        ],
+        [
+          35,
+          60
+        ]
+      ]
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "Tool wear [min]",
+      "importance": 0.276698
+    },
+    {
+      "feature": "Air temperature [K]",
+      "importance": 0.23107
+    },
+    {
+      "feature": "Process temperature [K]",
+      "importance": 0.148272
+    },
+    {
+      "feature": "operating_hours",
+      "importance": 0.100257
+    },
+    {
+      "feature": "days_since_maintenance",
+      "importance": 0.073695
+    },
+    {
+      "feature": "vibration",
+      "importance": 0.054039
+    },
+    {
+      "feature": "pressure",
+      "importance": 0.028951
+    },
+    {
+      "feature": "machine_load",
+      "importance": 0.02889
+    },
+    {
+      "feature": "Rotational speed [rpm]",
+      "importance": 0.025019
+    },
+    {
+      "feature": "Torque [Nm]",
+      "importance": 0.024167
+    },
+    {
+      "feature": "Type_M",
+      "importance": 0.004654
+    },
+    {
+      "feature": "Type_L",
+      "importance": 0.002796
+    },
+    {
+      "feature": "Type_H",
+      "importance": 0.001491
+    }
+  ],
+  "synthetic_data_disclaimer": "Model trained on `ai4i2020_augmented_synthetic_timeline.csv`, which augments static AI4I 2020 rows with synthetic timelines and sensors. Results are experimental and do not prove real-world factory predictive performance."
+}

@@ -1,0 +1,45 @@
+=== DATASET INSPECTION SUMMARY ===
+Shape: 10000 rows x 26 columns
+Duplicates: {'full_rows': 0, 'udi': 0, 'product_id': 0, 'machine_timestamp': 0}
+Missing values (non-zero only): {'failure_event_timestamp': 9661, 'failure_timestamp': 3397}
+Target (`failure_next_4h`) distribution: {0: 8835, 1: 1165} (positive rate = 11.65%)
+Original `Machine failure` distribution: {0: 9661, 1: 339}
+
+=== TARGET CONSTRUCTION & DATA QUALITY AUDIT ===
+- UDI-to-machine_id 100-row sequential block match: 10000/10000 rows across 100 machines.
+- When `failure_next_4h == 1`, `(failure_timestamp - timestamp)` is strictly 1h to 4h; when `0` (and non-null), minimum is 5h.
+- Right-censoring artifact: positive rate is 11.91% in machine hours 0..95, dropping to 0.00% at hour 99.
+- Non-stationary failure cluster: MCH-041..MCH-048 contain 120/339 (35.4%) of all failures (AI4I 2020 heatwave segment).
+- Synthetic sensors (`vibration`, `pressure`, `machine_load`) explained by current-row AI4I features (R2) with near-zero pre-failure residual shift:
+  * vibration: R2=0.5422, resid_mean(pos)=-0.006875, resid_mean(neg)=+0.000907
+  * pressure: R2=0.3006, resid_mean(pos)=+0.001804, resid_mean(neg)=-0.000238
+  * machine_load: R2=0.6445, resid_mean(pos)=-0.001632, resid_mean(neg)=+0.000215
+
+=== CLASS IMBALANCE SUMMARY ===
+Negative (0): 8835, Positive (1): 1165, Ratio (neg:pos) = 7.58:1
+
+=== MEAN FEATURE VALUES BY failure_next_4h ===
+failure_next_4h                  0          1
+Air temperature [K]       299.8988   300.8097
+Process temperature [K]   309.9718   310.2613
+Rotational speed [rpm]   1538.3581  1541.9459
+Torque [Nm]                40.0145    39.7780
+Tool wear [min]           103.7346   139.9270
+vibration                   0.8745     0.9383
+pressure                    2.6616     2.6422
+machine_load                0.4294     0.4267
+operating_hours           281.9114   297.2644
+days_since_maintenance      2.0574     2.1015
+
+=== TOP CORRELATIONS WITH failure_next_4h ===
+failure_next_4h            1.0000
+Tool wear [min]            0.1824
+Air temperature [K]        0.1461
+vibration                  0.1059
+Process temperature [K]    0.0626
+operating_hours            0.0365
+days_since_maintenance     0.0118
+Rotational speed [rpm]     0.0064
+Torque [Nm]               -0.0076
+machine_load              -0.0128
+pressure                  -0.0305
